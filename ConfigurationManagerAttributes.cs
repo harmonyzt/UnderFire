@@ -5,8 +5,7 @@ internal sealed class ConfigurationManagerAttributes
     public System.Action<BepInEx.Configuration.ConfigEntryBase> CustomDrawer;
     public CustomHotkeyDrawerFunc CustomHotkeyDrawer;
 
-    public delegate void CustomHotkeyDrawerFunc(BepInEx.Configuration.ConfigEntryBase setting,
-        ref bool isCurrentlyAcceptingInput);
+    public delegate void CustomHotkeyDrawerFunc(BepInEx.Configuration.ConfigEntryBase setting, ref bool isCurrentlyAcceptingInput);
 
     public bool? Browsable;
     public string Category;

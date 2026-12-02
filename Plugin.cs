@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace UnderFire
 {
-    [BepInPlugin("com.harmonyzt.underfire", "Under Fire", "1.0.0")]
+    [BepInPlugin("com.harmonyzt.underfire", "Under Fire", "1.0.1")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource logSource;
@@ -31,63 +31,91 @@ namespace UnderFire
         private void SetupConfigOptions()
         {
             string mainSetting = "1. Main Settings";
-            ConfigDefinition enableOnSuppressDef =
-                new ConfigDefinition(mainSetting, "Enable Adrenaline On Suppression");
-            ConfigDescription enableOnSuppressDesc = new ConfigDescription(
-                "Enables Adrenaline when the player is being suppressed (shot at).",
-                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 10 });
+            ConfigDefinition enableOnSuppressDef = new ConfigDefinition(mainSetting, "Enable Adrenaline On Suppression");
+            ConfigDescription enableOnSuppressDesc = new ConfigDescription("Enables Adrenaline when the player is being suppressed (shot at).", null,
+                new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    Order = 10
+                });
             ConfigDefinition enableOnHitDef = new ConfigDefinition(mainSetting, "Enable Adrenaline On Hit");
-            ConfigDescription enableOnHitDesc = new ConfigDescription("Enables Adrenaline when the player is shot."
-                , null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 9 });
+            ConfigDescription enableOnHitDesc = new ConfigDescription("Enables Adrenaline when the player is shot.", null, new ConfigurationManagerAttributes
+            {
+                IsAdvanced = false,
+                Order = 9
+            });
 
             string suppSetting = "2. Suppression Settings";
-            ConfigDefinition suppressDistanceDef =
-                new ConfigDefinition(suppSetting, "Max Suppression Distance for Bullets in Meters");
+            ConfigDefinition suppressDistanceDef = new ConfigDefinition(suppSetting, "Max Suppression Distance for Bullets in Meters");
             ConfigDescription suppressDistanceDesc = new ConfigDescription(
                 "How close the bullets have to fly by in order for the Adrenaline to activate from the suppression effect (a value of 5 means the bullets have to fly within 5 meters for suppression to activate).",
-                new AcceptableValueRange<int>(0, 100),
-                new ConfigurationManagerAttributes { IsAdvanced = false, ShowRangeAsPercent = false, Order = 8 });
+                new AcceptableValueRange<int>(0, 100), new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    ShowRangeAsPercent = false,
+                    Order = 8
+                });
             ConfigDefinition snipeDistanceDef = new ConfigDefinition(suppSetting, "Max Shooter Distance in Meters");
             ConfigDescription snipeDistanceDesc = new ConfigDescription(
                 "How close the shooter has to be in order for the Adrenaline to activate from the suppression effect (this is useful if you don't like being suppressed from snipers).",
-                new AcceptableValueRange<int>(0, 300),
-                new ConfigurationManagerAttributes { IsAdvanced = false, ShowRangeAsPercent = false, Order = 7 });
+                new AcceptableValueRange<int>(0, 300), new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    ShowRangeAsPercent = false,
+                    Order = 7
+                });
 
             string effectSetting = "3. Adrenaline Effects Settings";
-            ConfigDefinition adrenalineDurationDef =
-                new ConfigDefinition(effectSetting, "Duration of Adrenaline Effect in Secs");
-            ConfigDescription adrenalineDurationDesc = new ConfigDescription(
-                "How long the effects of adrenaline lasts.",
-                new AcceptableValueRange<float>(0f, 1200f),
-                new ConfigurationManagerAttributes { IsAdvanced = false, ShowRangeAsPercent = false, Order = 6 });
-            ConfigDefinition adrenalineCooldownDef =
-                new ConfigDefinition(effectSetting, "Cooldown of Adrenaline Effect in Secs");
-            ConfigDescription adrenalineCooldownDesc = new ConfigDescription(
-                "How long after the adrenaline effect is triggered before it can be triggered again.",
-                new AcceptableValueRange<float>(0f, 1200f),
-                new ConfigurationManagerAttributes { IsAdvanced = false, ShowRangeAsPercent = false, Order = 5 });
+            ConfigDefinition adrenalineDurationDef = new ConfigDefinition(effectSetting, "Duration of Adrenaline Effect in Secs");
+            ConfigDescription adrenalineDurationDesc = new ConfigDescription("How long the effects of adrenaline lasts.", new AcceptableValueRange<float>(0f, 1200f),
+                new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    ShowRangeAsPercent = false,
+                    Order = 6
+                });
+            ConfigDefinition adrenalineCooldownDef = new ConfigDefinition(effectSetting, "Cooldown of Adrenaline Effect in Secs");
+            ConfigDescription adrenalineCooldownDesc = new ConfigDescription("How long after the adrenaline effect is triggered before it can be triggered again.",
+                new AcceptableValueRange<float>(0f, 1200f), new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    ShowRangeAsPercent = false,
+                    Order = 5
+                });
             ConfigDefinition tunnelVisionEnableDef = new ConfigDefinition(effectSetting, "Enable Tunnel Vision Effect");
-            ConfigDescription tunnelVisionEnableDesc = new ConfigDescription(
-                "Enables the tunnel vision effect when Adrenaline is activated.",
-                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 4 });
+            ConfigDescription tunnelVisionEnableDesc = new ConfigDescription("Enables the tunnel vision effect when Adrenaline is activated.", null,
+                new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    Order = 4
+                });
             ConfigDefinition painKillerEnableDef = new ConfigDefinition(effectSetting, "Enable Pain Killer Effect");
-            ConfigDescription painKillerEnableDesc = new ConfigDescription(
-                "Enables the pain killer effect when Adrenaline is activated (it lasts for Duration / 2).",
-                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 3 });
+            ConfigDescription painKillerEnableDesc = new ConfigDescription("Enables the pain killer effect when Adrenaline is activated (it lasts for Duration / 2).", null,
+                new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    Order = 3
+                });
             ConfigDefinition tremorEnableDef = new ConfigDefinition(effectSetting, "Enable Tremor Effect");
-            ConfigDescription tremorEnableDesc = new ConfigDescription(
-                "Enables the tremor effect when Adrenaline is activated.",
-                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 2 });
+            ConfigDescription tremorEnableDesc = new ConfigDescription("Enables the tremor effect when Adrenaline is activated.", null, new ConfigurationManagerAttributes
+            {
+                IsAdvanced = false,
+                Order = 2
+            });
             ConfigDefinition staminaBurstEnableDef = new ConfigDefinition(effectSetting, "Enable Stamina Burst Effect");
-            ConfigDescription staminaBurstEnableDesc = new ConfigDescription(
-                "Enables the stamina burst effect (this adds some stamina) when Adrenaline is activated.",
-                null, new ConfigurationManagerAttributes { IsAdvanced = false, Order = 1 });
-            ConfigDefinition staminaRestoreIncDef =
-                new ConfigDefinition(effectSetting, "Stamina Restore Rate Increase");
-            ConfigDescription staminaRestoreIncDesc = new ConfigDescription(
-                "The rate of stamina points to increase the restore rate by (set to 0 to disable).",
-                new AcceptableValueRange<int>(0, 20),
-                new ConfigurationManagerAttributes { IsAdvanced = false, Order = 0 });
+            ConfigDescription staminaBurstEnableDesc = new ConfigDescription("Enables the stamina burst effect (this adds some stamina) when Adrenaline is activated.", null,
+                new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    Order = 1
+                });
+            ConfigDefinition staminaRestoreIncDef = new ConfigDefinition(effectSetting, "Stamina Restore Rate Increase");
+            ConfigDescription staminaRestoreIncDesc = new ConfigDescription("The rate of stamina points to increase the restore rate by (set to 0 to disable).",
+                new AcceptableValueRange<int>(0, 20), new ConfigurationManagerAttributes
+                {
+                    IsAdvanced = false,
+                    Order = 0
+                });
 
             SuppressEnabled = Config.Bind(enableOnSuppressDef, true, enableOnSuppressDesc);
             HitEnabled = Config.Bind(enableOnHitDef, false, enableOnHitDesc);
@@ -109,7 +137,10 @@ namespace UnderFire
 
             _adrenaline = EffectsManager.RegisterEffect<Adrenaline>(typeof(Plugin).Assembly, new EffectOptions
             {
-                DisplayName = "Adrenaline",
+                DisplayName = "Under Adrenaline",
+                NameColor = new Color(1.00f, 0.52f, 0.52f),
+                Description = "<i>Both of us die today. One, just a little later than the other.</i>",
+                DescriptionColor = new Color(0.33f, 0.33f, 0.33f),
                 IconFilePath = "Adrenaline.png",
                 NetworkEffectType = typeof(Network.Adrenaline),
                 PersistAcrossRaids = false,

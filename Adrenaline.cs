@@ -32,26 +32,22 @@ namespace UnderFire
             // After effects
             if (Plugin.TunnelVisionEnabled.Value)
             {
-                controller.AddEffect<ActiveHealthController.TunnelVision>(EBodyPart.Head, delayTime: 0.5f,
-                    workTime: duration, residueTime: 10f);
+                controller.AddEffect<ActiveHealthController.TunnelVision>(EBodyPart.Head, delayTime: 2.5f, workTime: duration, residueTime: 10f);
             }
 
             if (Plugin.PainKillerEnabled.Value)
             {
-                controller.AddEffect<ActiveHealthController.PainKiller>(EBodyPart.Head, delayTime: 0.5f,
-                    workTime: duration / 2f, residueTime: 10f);
+                controller.AddEffect<ActiveHealthController.PainKiller>(EBodyPart.Head, delayTime: 2.5f, workTime: duration / 2f, residueTime: 10f);
             }
 
             if (Plugin.TremorEnabled.Value)
             {
-                controller.AddEffect<ActiveHealthController.Tremor>(EBodyPart.Head, delayTime: 0.5f,
-                    workTime: duration, residueTime: 10f);
+                controller.AddEffect<ActiveHealthController.Tremor>(EBodyPart.Head, delayTime: 2.5f, workTime: duration, residueTime: 10f);
             }
 
             if (Plugin.StaminaRestoreInc.Value > 0)
             {
-                _originalStaminaRestoreRate =
-                    EffectsManager.AddStaminaRestoreRate(player, Plugin.StaminaRestoreInc.Value);
+                _originalStaminaRestoreRate = EffectsManager.AddStaminaRestoreRate(player, Plugin.StaminaRestoreInc.Value);
                 _applied = true;
             }
 

@@ -46,9 +46,6 @@
     <Reference Include="0Harmony">
       <HintPath>..\..\BepInEx\core\0Harmony.dll</HintPath>
     </Reference>
-    <Reference Include="SAIN">
-      <HintPath>..\..\BepInEx\plugins\SAIN\SAIN.dll</HintPath>
-    </Reference>
     <Reference Include="spt-common">
       <HintPath>..\..\BepInEx\plugins\spt\spt-common.dll</HintPath>
     </Reference>
